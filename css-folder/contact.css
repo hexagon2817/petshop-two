@@ -1,0 +1,1276 @@
+/* =========================
+   Paws & Whiskers — CSS
+   Cleaned + collapse fixed
+   ========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  width: 100%;
+}
+
+:root {
+  --primary-color: #4a90e2;
+  --secondary-color: #f8b400;
+  --accent-color: #7ed321;
+  --light-color: #f9f7f7;
+  --dark-color: #333333;
+  --pet-pink: #ff6b8b;
+  --pet-blue: #6bc5f8;
+  --pet-green: #7ed321;
+  --pet-orange: #ffa500;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f5f5;
+  padding-top: 50px;
+  color: var(--dark-color);
+}
+
+/* ---------------------------
+   UNIVERSAL SCROLLBAR STYLE
+   (Visible on all screen sizes)
+----------------------------*/
+
+/* Force scrollbar to always show */
+html {
+  overflow-y: scroll !important;
+}
+
+/* Scrollbar width */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.07);
+  border-radius: 10px;
+}
+
+/* Thumb (your theme color) */
+::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+  border-radius: 10px;
+  border: 2px solid white;
+}
+
+/* Hover effect */
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-color);
+}
+
+/* For Firefox (keeps it visible too) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary-color) rgba(0,0,0,0.07);
+}
+
+
+/* ---------------------------------------- */
+/* NAVBAR BASE */
+/* ---------------------------------------- */
+
+.pet-navbar {
+  background-color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 0.5rem 1rem;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1030;
+  transition: all 0.3s ease;
+}
+
+/* keep container fluid as flex for layout */
+.pet-navbar .container-fluid {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* IMPORTANT: do NOT force display here — let Bootstrap control .collapse on mobile.
+   We set alignment/padding but avoid display so hamburger can close the menu. */
+.pet-navbar .navbar-collapse {
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0; /* desktop padding handled below */
+  box-sizing: border-box;
+}
+
+/* nav list baseline */
+.pet-navbar .navbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* brand */
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--primary-color) !important;
+  display: flex;
+  align-items: center;
+  transition: transform 0.3s ease;
+  line-height: 1;
+}
+.navbar-brand:hover {
+  transform: scale(1.05);
+}
+
+/* ---------------------------------------- */
+/* NAV LINKS */
+/* ---------------------------------------- */
+
+.paw-icon {
+  color: var(--secondary-color);
+  margin-right: 8px;
+  font-size: 1.8rem;
+  animation: gentlePulse 3s infinite alternate;
+}
+@keyframes gentlePulse {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.1);
+  }
+}
+
+.nav-link {
+  color: var(--dark-color) !important;
+  font-weight: 500;
+  padding: 8px 12px !important;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.nav-link::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background-color: var(--accent-color);
+  transition: width 0.3s ease;
+}
+.nav-link:hover::before {
+  width: 100%;
+}
+.nav-link:hover {
+  color: var(--primary-color) !important;
+  background-color: rgba(74, 144, 226, 0.05);
+  transform: translateY(-2px);
+}
+.nav-icon {
+  margin-right: 6px;
+  font-size: 1.1rem;
+  transition: transform 0.3s ease;
+}
+.nav-link:hover .nav-icon {
+  transform: rotate(15deg) scale(1.2);
+}
+
+.nav-link.active {
+  color: var(--primary-color) !important;
+  font-weight: 600;
+}
+.nav-link.active::before {
+  width: 100%;
+}
+
+/* ---------------------------------------- */
+/* DROPDOWN */
+.dropdown-menu {
+  border: none;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 8px !important;
+  animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.dropdown-item {
+  padding: 12px 20px;
+  transition: all 0.2s ease;
+}
+.dropdown-item:hover {
+  background-color: rgba(74, 144, 226, 0.1);
+  padding-left: 25px;
+}
+
+/* ---------------------------------------- */
+/* CONTACT BUTTON (RIGHT SIDE) */
+/* ---------------------------------------- */
+
+.pet-navbar .d-flex {
+  align-items: center;
+}
+
+.custom-contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+    background: linear-gradient(90deg, #4A90E2, #8C9BFF);
+
+  background-size: 200%;
+  color: #fff;
+  border-radius: 40px;
+  padding: 10px 25px;
+  font-weight: 600;
+  transition: background-position 0.4s ease, transform 0.2s ease;
+  border: none;
+  white-space: nowrap;
+}
+
+.custom-contact-btn:hover {
+  background-position: right;
+  transform: translateY(-2px);
+}
+.custom-contact-btn:active {
+  transform: scale(0.97);
+}
+
+/* ---------------------------------------- */
+/* TOGGLER */
+/* ---------------------------------------- */
+
+.navbar-toggler {
+  border: none;
+  padding: 8px;
+  transition: all 0.3s ease;
+}
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.5);
+}
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%2874, 144, 226, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* ---------------------------------------- */
+/* DESKTOP: center nav items between brand & contact */
+/* ---------------------------------------- */
+@media (min-width: 992px) {
+  /* make collapse into a flex container only on desktop */
+  .pet-navbar .navbar-collapse {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    /* padding: 0 6rem;  */
+  }
+
+  /* center the nav list */
+  .pet-navbar .navbar-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* keep toggler hidden on desktop (bootstrap handles) */
+  .pet-navbar .navbar-toggler {
+    display: none;
+  }
+}
+
+/* ---------------------------------------- */
+/* MOBILE: let bootstrap control collapse,
+   and style the collapsed menu for readability */
+/* ---------------------------------------- */
+@media (max-width: 991.98px) {
+  /* restore toggler visibility */
+  .pet-navbar .navbar-toggler {
+    display: block;
+  }
+
+  /* stack collapse content when shown */
+  .pet-navbar .navbar-collapse {
+    padding: 0.5rem 1rem;
+  }
+
+  .pet-navbar .navbar-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    width: 100%;
+    padding-left: 0;
+    margin: 0;
+  }
+
+  .pet-navbar .navbar-nav .nav-item {
+    width: 100%;
+  }
+
+  .pet-navbar .navbar-nav .nav-link {
+    padding: 0.6rem 0.75rem !important;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .pet-navbar .d-flex {
+    width: 100%;
+    /* justify-content: center; */
+    margin-top: 6px;
+    order: 2;
+  }
+
+  .pet-navbar .custom-contact-btn {
+    min-width: 160px;
+    max-width: 90%;
+    padding: 10px 18px;
+    display: inline-flex;
+    justify-content: center;
+  }
+
+  /* subtle background for open collapse */
+  .pet-navbar .navbar-collapse.show {
+    background: white;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    border-radius: 6px;
+  }
+}
+
+/* small visual tweaks */
+@media (max-width: 576px) {
+  .navbar-brand {
+    font-size: 1.15rem;
+  }
+  .custom-contact-btn {
+    padding: 9px 16px;
+  }
+}
+
+
+/* Transition: be explicit about which properties animate */
+.pet-navbar {
+  transition: padding 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, backdrop-filter 0.25s ease;
+}
+
+/* Top-of-page (default) — keep what you already have */
+.pet-navbar {
+  background-color: #ffffff; /* already set in your CSS */
+  padding: 0.5rem 1rem;      /* keep default */
+}
+
+/* Scrolled (glass) state */
+.pet-navbar.scrolled-glass {
+  /* semi-transparent white */
+  background-color: rgba(255, 255, 255, 0.55);
+  /* blur behind the navbar (modern browsers) */
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  /* slightly stronger shadow while scrolled */
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  /* optionally slightly reduce padding, or keep same — choose what you prefer */
+  padding: 0.45rem 1rem;
+}
+
+/* Make sure text/icons remain readable on the translucent background */
+.pet-navbar.scrolled-glass .nav-link,
+.pet-navbar.scrolled-glass .navbar-brand,
+.pet-navbar.scrolled-glass .custom-contact-btn {
+  color: var(--dark-color) !important;
+}
+
+/* If your gradient button appears washed-out, make it a bit more opaque on glass */
+.pet-navbar.scrolled-glass .custom-contact-btn {
+  /* keep same gradient; if needed add a subtle box-shadow for contrast */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* Prevent extra visual shrinking on mobile if you don't want it */
+@media (max-width: 991.98px) {
+  .pet-navbar.scrolled-glass { padding: 0.5rem 1rem; }
+}
+
+/* Optional: slightly darken the link underline indicator so it shows up on the glass */
+.pet-navbar.scrolled-glass .nav-link::before {
+  background-color: rgba(74,144,226,0.95);
+}
+
+
+/* Remove border, background, shadow */
+.no-border-toggle {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Remove Bootstrap’s default toggler icon */
+.no-border-toggle .navbar-toggler-icon {
+  display: none !important;
+}
+
+/* Icon styling */
+.toggler-open,
+.toggler-close {
+  font-size: 1.6rem;
+  color: var(--dark-color); /* or white if you want */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+:root {
+    --primary: #4a90e2;
+    --secondary: #f8b400;
+    --accent: #7ed321;
+    --dark: #2c3e50;
+    --light: #f8f9fa;
+    --pet-pink: #ff6b8b;
+    --pet-blue: #6bc5f8;
+    --pet-purple: #9b59b6;
+    --pet-orange: #ffa500;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    overflow-x: hidden;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+}
+
+/* Floating Background Elements */
+.floating-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.floating-element {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--primary);
+    opacity: 0.1;
+    animation: floatAround 25s infinite linear;
+}
+
+@keyframes floatAround {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(60px, 40px) rotate(90deg); }
+    50% { transform: translate(40px, 60px) rotate(180deg); }
+    75% { transform: translate(-40px, 40px) rotate(270deg); }
+    100% { transform: translate(0, 0) rotate(360deg); }
+}
+
+
+/* Hero Contact Section */
+/* .contact-hero {
+    position: relative;
+    padding: 120px 0 80px;
+    background-image: url("https://images.pexels.com/photos/35089298/pexels-photo-35089298.jpeg");
+    overflow: hidden;
+} */
+.contact-hero {
+  position: relative;
+  padding: 120px 0 80px;
+  /* combine gradient + image so nothing overrides it later */
+  background:
+    linear-gradient(135deg, rgba(44, 62, 80, 0.075) 0%, rgba(74,144,226,0.8) 100%),
+    url("https://images.pexels.com/photos/35089298/pexels-photo-35089298.jpeg") center/cover no-repeat;
+  background-size: cover;       /* ensure it fills */
+  background-position: center;  /* center nicely */
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+
+.contact-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+    opacity: 0.2;
+    z-index: -1;
+}
+
+.hero-content {
+    text-align: center;
+    color: white;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    background: linear-gradient(45deg, white, var(--secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: fadeInUp 1s ease;
+}
+
+.hero-subtitle {
+    font-size: 1.3rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto;
+    animation: fadeInUp 1s ease 0.3s forwards;
+    opacity: 0;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+}
+
+/* Interactive Contact Cards */
+.contact-cards-section {
+    padding: 80px 0;
+    position: relative;
+}
+
+.contact-card {
+    background: white;
+    border-radius: 20px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.contact-card:hover {
+    transform: translateY(-20px) scale(1.05);
+    border-color: var(--primary);
+    box-shadow: 
+        0 40px 80px rgba(0, 0, 0, 0.15),
+        0 0 0 1px rgba(255,255,255,0.1);
+}
+
+.contact-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+    background-size: 200% 100%;
+    animation: gradientFlow 3s ease infinite;
+}
+
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.contact-icon {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, var(--primary), var(--pet-purple));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 2.5rem;
+    margin: 0 auto 25px;
+    transition: all 0.5s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-card:hover .contact-icon {
+    transform: rotateY(360deg) scale(1.1);
+    background: linear-gradient(135deg, var(--secondary), var(--pet-pink));
+}
+
+.contact-icon::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+    transform: rotate(45deg);
+    transition: transform 0.6s ease;
+}
+
+.contact-card:hover .contact-icon::before {
+    transform: rotate(45deg) translateX(100%);
+}
+
+/* 3D Contact Form */
+.contact-form-section {
+    padding: 60px 0;
+    background: linear-gradient(135deg, var(--light) 0%, #e9ecef 100%);
+    position: relative;
+}
+
+.form-3d-container {
+    perspective: 1000px;
+}
+
+.form-3d {
+    background: white;
+    border-radius: 25px;
+    padding: 50px;
+    box-shadow: 
+        0 30px 60px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.form-3d:hover {
+    transform: rotateX(5deg) rotateY(5deg);
+    box-shadow: 
+        0 50px 100px rgba(0, 0, 0, 0.15),
+        0 0 0 1px rgba(255,255,255,0.1);
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.form-header h2 {
+    background: linear-gradient(45deg, var(--dark), var(--primary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+/* Animated Form Inputs */
+.form-group-3d {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.form-input-3d {
+    width: 100%;
+    padding: 18px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 1rem;
+    background: white;
+    transition: all 0.4s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.form-input-3d:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.1);
+    transform: translateY(-2px);
+}
+
+.form-label-3d {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    color: #777;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.form-input-3d:focus + .form-label-3d,
+.form-input-3d:not(:placeholder-shown) + .form-label-3d {
+    top: -12px;
+    left: 15px;
+    font-size: 0.85rem;
+    color: var(--primary);
+    background: white;
+    padding: 0 10px;
+    font-weight: 600;
+}
+
+/* Animated Submit Button */
+.submit-btn-3d {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(45deg, var(--primary), var(--pet-purple));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.submit-btn-3d:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(74, 144, 226, 0.3);
+    background: linear-gradient(45deg, var(--pet-purple), var(--primary));
+}
+
+.submit-btn-3d::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.7s ease;
+}
+
+.submit-btn-3d:hover::before {
+    left: 100%;
+}
+
+/* FAQ Accordion */
+.faq-section {
+    padding: 55px 0;
+    background: white;
+}
+
+.faq-accordion {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    background: white;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.faq-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.faq-question {
+    padding: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    background: linear-gradient(90deg, #e7ebef 0%, #e1ebef 100%);
+    transition: all 0.3s ease;
+}
+
+.faq-question:hover {
+    background: linear-gradient(90deg, var(--primary-light) 0%, white 100%);
+}
+
+.faq-icon {
+    transition: transform 0.3s ease;
+}
+
+.faq-answer {
+    padding: 0 25px;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.faq-item.active .faq-answer {
+    padding: 25px;
+    max-height: 500px;
+}
+
+.faq-item.active .faq-icon {
+    transform: rotate(45deg);
+}
+
+/* CTA Section */
+.contact-cta {
+    padding: 40px 0;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--pet-purple) 100%);
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Contact CTA particles (visible) */
+.contact-cta { position: relative; overflow: hidden; }
+
+/* Basic particle look — small, soft, buttery */
+.cta-particle {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  opacity: 0;
+  z-index: 5;
+  /* size and color will be set inline via style */
+}
+
+/* animation uses CSS vars set by JS (--dx, --dy, --dur) */
+.cta-particle.animate {
+  animation-name: cta-rise;
+  animation-timing-function: cubic-bezier(.2,.8,.2,1);
+  animation-fill-mode: forwards;
+  animation-duration: var(--dur, 900ms);
+}
+
+@keyframes cta-rise {
+  0% {
+    transform: translate(0,0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx, 0px), var(--dy, -60px)) scale(.25);
+    opacity: 0;
+  }
+}
+
+/* palettes */
+.cta-particle[data-palette="light"] { background: rgba(255,255,255,0.95); }
+.cta-particle[data-palette="vibrant"] { background: linear-gradient(90deg,#ff6b8b,#4a90e2); }
+
+
+/* Footer (kept for compatibility) */
+.animated-footer {
+    background: var(--dark);
+    color: white;
+    padding: 60px 0 30px;
+    position: relative;
+}
+
+.footer-wave {
+    position: absolute;
+    top: -80px;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+}
+
+.footer-wave svg {
+    position: relative;
+    display: block;
+    width: calc(100% + 1.3px);
+    height: 80px;
+}
+
+.footer-wave .shape-fill {
+    fill: var(--dark);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .form-3d {
+        padding: 30px;
+    }
+    
+    .contact-card {
+        margin-bottom: 30px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==============Footer Section=================== */
+
+/* Footer - responsive */
+/* .pet-footer {
+  background: #2b2420; 
+  color: #efe9e5;
+  font-family: inherit;
+  padding: 48px 20px 22px;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.col h3,
+.col h4 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.col p {
+  margin: 0 0 8px;
+  color: #d8d0c8;
+  line-height: 1.5;
+  max-width: 320px;
+}
+
+.col ul,
+.col ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.col ul li {
+  margin-bottom: 10px;
+}
+
+.col ul li a {
+  color: #d8d0c8;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.18s ease, transform 0.12s ease;
+  display: inline-block;
+  padding: 4px 0;
+}
+
+.col ul li a:hover,
+.col ul li a:focus {
+  color: var(--primary-color, #f5b66a);
+  transform: translateX(3px);
+}
+
+.footer-socials .social {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 20px;
+  text-decoration: none;
+  transition: 0.25s ease;
+}
+
+.footer-socials .ig {
+  color: #e1306c; 
+}
+.footer-socials .ig:hover {
+  background: #e1306c;
+  color: #fff;
+}
+
+.footer-socials .fb {
+  color: #1877f2; 
+}
+.footer-socials .fb:hover {
+  background: #1877f2;
+  color: #fff;
+}
+
+.footer-socials .yt {
+  color: #ff0000; 
+}
+.footer-socials .yt:hover {
+  background: #ff0000;
+  color: #fff;
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 26px auto 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 14px;
+  text-align: center;
+  color: #cfc7c1;
+  font-size: 0.92rem;
+}
+
+
+@media (max-width: 900px) {
+  .footer-inner {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .col p {
+    max-width: none;
+  }
+  .pet-footer {
+    padding: 40px 18px 22px;
+  }
+}
+
+@media (max-width: 520px) {
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .pet-footer {
+    padding: 28px 14px 20px;
+  }
+
+  .col ul li {
+    margin-bottom: 12px;
+  }
+
+  .col ul li a {
+    font-size: 1rem;
+    padding: 8px 0;
+  }
+
+  .social {
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 10px;
+    font-size: 1rem;
+  }
+
+  .footer-bottom {
+    font-size: 0.95rem;
+    padding-top: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .col h3,
+  .col h4 {
+    font-size: 1.05rem;
+  }
+  .col ul li a {
+    font-size: 1rem;
+  }
+}
+
+.about .footer-socials {
+  margin-top: 18px;
+} */
+
+
+
+
+
+
+/* Footer */
+.simple-footer {
+    background-color: #2d3748;
+    color: white;
+    padding: 40px 0 20px;
+    margin-top: auto;
+}
+
+.footer-logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+}
+
+/* .footer-logo i {
+    color: #ff9e6d;
+    margin-right: 10px;
+}
+
+.footer-logo span {
+    color: #ffd166;
+} */
+
+.footer-tagline {
+    color: #bbb;
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin: 20px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.footer-links a {
+    color: #ddd;
+    text-decoration: none;
+    transition: color 0.3s;
+    font-weight: 500;
+}
+
+.footer-links a:hover {
+    color: #ffd166;
+}
+
+.footer-social {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.footer-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    color: white;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.footer-social a:hover {
+    background-color: #3a86ff;
+    transform: translateY(-3px);
+}
+
+.footer-contact {
+    text-align: center;
+    color: #bbb;
+    font-size: 0.9rem;
+    margin: 15px 0;
+}
+
+.footer-contact i {
+    color: #ff9e6d;
+    margin-right: 5px;
+}
+
+.footer-contact span {
+    margin: 0 10px;
+    color: #666;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+    margin-top: 20px;
+    text-align: center;
+    color: #999;
+    font-size: 0.85rem;
+}
+
+.footer-bottom span a{
+  text-decoration: none;
+  color: #aaa;
+}
+
+.footer-payment {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+    font-size: 1.2rem;
+}
+
+.footer-payment i {
+    color: #ccc;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .footer-links {
+        gap: 15px;
+    }
+
+    .footer-contact {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .footer-contact span {
+        display: none;
+    }
+}
+
+@media (max-width: 576px) {
+    .footer-links {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .simple-footer {
+        padding: 30px 0 15px;
+    }
+}
